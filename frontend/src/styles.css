@@ -24,4 +24,14 @@ input, select { padding: 0.5rem; border: 1px solid #cbd3e1; border-radius: 5px; 
 .description { color: #667085; font-size: 0.9rem; }
 .price { font-weight: 700; color: #0b6e4f; }
 .stock { font-size: 0.85rem; color: #667085; }
-.actions { display: flex; justify-content: space-between; align-items: center; }
+.actions { display: flex; justify-content: space-between; align-items: center; gap: 0.35rem; }
+.topbar { align-items: center; }
+.topbar button { padding: 0.3rem 0.6rem; }
+.identity { margin-left: auto; color: #b9d4ff; font-weight: 600; }
+.total { font-size: 1.15rem; font-weight: 700; color: #0b6e4f; }
+.hint { color: #667085; font-size: 0.9rem; }
+.detail { display: grid; grid-template-columns: minmax(220px, 360px) 1fr; gap: 1.5rem; background: #fff; padding: 1.5rem; border-radius: 8px; }
+.detail img { width: 100%; border-radius: 8px; }
+.order { background: #fff; border: 1px solid #dde3ee; border-radius: 8px; padding: 1rem 1.2rem; margin-bottom: 1rem; }
+.order h2 { margin-top: 0; }
+.product-card .actions a { font-size: 0.9rem; }

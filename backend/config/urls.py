@@ -1,9 +1,10 @@
-"""Root URL configuration."""
 from django.contrib import admin
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 
+from accounts.views import LoginView, CurrentUserView
 from catalog.views import CategoryViewSet, ProductViewSet
+from orders.views import OrderViewSet
 from quiz.views import ExamViewSet, QuestionViewSet, OptionViewSet
 
 router = DefaultRouter()
@@ -12,8 +13,11 @@ router.register("questions", QuestionViewSet, basename="question")
 router.register("options", OptionViewSet, basename="option")
 router.register("categories", CategoryViewSet, basename="category")
 router.register("products", ProductViewSet, basename="product")
+router.register("orders", OrderViewSet, basename="order")
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("api/auth/login/", LoginView.as_view(), name="login"),
+    path("api/auth/me/", CurrentUserView.as_view(), name="current-user"),
     path("api/", include(router.urls)),
 ]

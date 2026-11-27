@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import CategoryFilter from '../components/CategoryFilter';
 import ProductCard from '../components/ProductCard';
+import useCart from '../hooks/useCart';
 import useCatalog from '../hooks/useCatalog';
 import { deleteProduct } from '../services/productService';
 
@@ -15,6 +16,7 @@ export default function CatalogPage() {
     error,
     reload,
   } = useCatalog();
+  const { addItem } = useCart();
   const [actionError, setActionError] = useState('');
 
   const handleDelete = async (id) => {
@@ -43,7 +45,12 @@ export default function CatalogPage() {
       {!loading && !error && (
         <div className="product-grid">
           {products.map((product) => (
-            <ProductCard key={product.id} product={product} onDelete={handleDelete} />
+            <ProductCard
+              key={product.id}
+              product={product}
+              onDelete={handleDelete}
+              onAdd={addItem}
+            />
           ))}
         </div>
       )}

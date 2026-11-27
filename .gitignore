@@ -26,6 +26,10 @@ build/
 htmlcov/
 .vitest/
 
+# Local evidence and deliverables (never pushed to GitHub)
+evidencias_lab*/
+ENTREGABLE_LAB*.md
+
 # Editors / OS
 .vscode/
 .idea/

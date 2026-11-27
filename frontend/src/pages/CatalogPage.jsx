@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import CategoryFilter from '../components/CategoryFilter';
 import ProductCard from '../components/ProductCard';
+import useAuth from '../hooks/useAuth';
 import useCart from '../hooks/useCart';
 import useCatalog from '../hooks/useCatalog';
 import { deleteProduct } from '../services/productService';
@@ -17,7 +18,9 @@ export default function CatalogPage() {
     reload,
   } = useCatalog();
   const { addItem } = useCart();
+  const { user } = useAuth();
   const [actionError, setActionError] = useState('');
+  const canEdit = Boolean(user?.is_staff);
 
   const handleDelete = async (id) => {
     setActionError('');
@@ -33,7 +36,7 @@ export default function CatalogPage() {
     <section>
       <h1>Catálogo</h1>
       <CategoryFilter categories={categories} selected={category} onSelect={setCategory} />
-      <Link to="/products/new">Nuevo producto</Link>
+      {canEdit && <Link to="/products/new">Nuevo producto</Link>}
       {actionError && <p className="error">{actionError}</p>}
       {loading && <p className="loading">Cargando catálogo…</p>}
       {!loading && error && (
@@ -50,6 +53,7 @@ export default function CatalogPage() {
               product={product}
               onDelete={handleDelete}
               onAdd={addItem}
+              canEdit={canEdit}
             />
           ))}
         </div>

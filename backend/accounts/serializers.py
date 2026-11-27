@@ -1,8 +1,8 @@
-"""Identity and credential serializers for the sign-in endpoint."""
+"""Identity and credential serializers for the JWT sign-in endpoint."""
 from django.contrib.auth import authenticate
 from django.contrib.auth.models import User
 from rest_framework import serializers
-from rest_framework.authtoken.models import Token
+from rest_framework_simplejwt.tokens import RefreshToken
 
 
 class UserSerializer(serializers.ModelSerializer):
@@ -27,6 +27,6 @@ class CredentialSerializer(serializers.Serializer):
         attrs["user"] = user
         return attrs
 
-    def create_token(self):
-        token, _ = Token.objects.get_or_create(user=self.validated_data["user"])
-        return token.key
+    def create_tokens(self):
+        refresh = RefreshToken.for_user(self.validated_data["user"])
+        return {"access": str(refresh.access_token), "refresh": str(refresh)}

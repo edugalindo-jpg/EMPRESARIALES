@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-export default function ProductCard({ product, onDelete, onAdd }) {
+export default function ProductCard({ product, onDelete, onAdd, canEdit }) {
   return (
     <article className="product-card">
       <Link to={`/products/${product.id}`}>
@@ -18,10 +18,14 @@ export default function ProductCard({ product, onDelete, onAdd }) {
         <button type="button" onClick={() => onAdd(product)}>
           Agregar
         </button>
-        <Link to={`/products/${product.id}/edit`}>Editar</Link>
-        <button type="button" onClick={() => onDelete(product.id)}>
-          Eliminar
-        </button>
+        {canEdit && (
+          <>
+            <Link to={`/products/${product.id}/edit`}>Editar</Link>
+            <button type="button" onClick={() => onDelete(product.id)}>
+              Eliminar
+            </button>
+          </>
+        )}
       </div>
     </article>
   );
